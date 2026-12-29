@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Archive klik · Administración</title>
+  <link rel="icon" href="../Codigo/assets/logo-estatico.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../Codigo/css/estilos.css">
+</head>
+<body>
+  <main class="pantalla oscura">
+    <form id="acceso" class="hoja cuenta acceso" novalidate>
+      <h1>Administración</h1>
+      <label>Correo <input id="correo" type="email" autocomplete="email" required></label>
+      <label>Contraseña <input id="clave" type="password" autocomplete="current-password" required></label>
+      <button class="boton">Ingresar</button>
+    </form>
+    <div id="panel" class="hoja" hidden>
+      <h1>Administración</h1>
+      <nav id="pestanas" class="pestanas" aria-label="Secciones">
+        <button type="button" class="boton" data-vista="pendiente">Pendientes</button>
+        <button type="button" class="boton" data-vista="aprobado">Publicados</button>
+        <button type="button" class="boton" data-vista="rechazado">Rechazados</button>
+        <button type="button" class="boton" data-vista="quejas">Quejas</button>
+        <button type="button" class="boton" data-vista="avisos">Eventos y avisos</button>
+        <button type="button" class="boton" data-vista="actividad">Actividad</button>
+        <button type="button" id="salir" class="enlace">Cerrar sesión</button>
+      </nav>
+      <p id="resumen"></p>
+      <form id="form-aviso" class="acceso" novalidate hidden>
+        <label>Tipo <select id="aviso-tipo"><option>Aviso</option><option>Evento</option></select></label>
+        <label>Título <input id="aviso-titulo" maxlength="120"></label>
+        <label>Contenido <textarea id="aviso-contenido" rows="4" maxlength="1000"></textarea></label>
+        <label>Fecha (opcional) <input id="aviso-fecha" type="date"></label>
+        <button class="boton">Publicar</button>
+        <button type="reset" class="enlace">Limpiar</button>
+      </form>
+      <ul id="filas" class="filas"></ul>
+    </div>
+    <p id="aviso" class="vacio" role="status"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../Codigo/js/config.js"></script>
+  <script src="../Codigo/js/comun.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
