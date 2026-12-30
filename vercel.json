@@ -1,0 +1,9 @@
+﻿{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/Administracion/index.html",
+      "permanent": true
+    }
+  ]
+}

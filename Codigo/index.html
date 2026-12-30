@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive klik</title>
+  <link rel="icon" href="assets/logo-estatico.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navegacion" aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#biblioteca">Archivos</a>
+    <a href="#informacion">Información</a>
+    <a href="#quejas">Quejas</a>
+    <a href="#cuenta" id="nav-cuenta">Ingresar</a>
+  </nav>
+
+  <main>
+    <section id="inicio" class="pantalla oscura" aria-label="Inicio">
+      <div class="portada">
+        <article class="panel">
+          <h2>Información general</h2>
+          <p>Esta página fue creada por una persona que también es fan y que a veces lucha por encontrar contenido de sus cosas favoritas.</p>
+          <p>Por favor, tengan en cuenta lo siguiente:</p>
+          <p>Primero, la página la mantiene una sola persona y, hasta ahora, no genera ganancias ni cuenta con dinero para sostener un sitio muy grande. Si sigue creciendo, su creadora tendrá que buscar la forma de conseguir recursos para mantener esta página hecha con amor.</p>
+          <p>Segundo, cada vez que se suba un archivo, se debe indicar con exactitud el nombre del autor original de la obra.</p>
+          <p>Espero que disfruten la página. ¡Muchas gracias!</p>
+        </article>
+        <div class="portada-centro">
+          <div class="logo" role="img" aria-label="Archive klik">
+            <img src="assets/logo-circulo.png" alt="">
+            <img src="assets/logo-archive.png" alt="" class="logo-orbita">
+            <img src="assets/logo-klik.png" alt="">
+          </div>
+          <a class="boton boton-claro" href="#biblioteca">Entrar</a>
+        </div>
+        <article class="panel panel-destacado">
+          <h2>Lo más importante</h2>
+          <ol>
+            <li>Se puede subir cualquier obra, siempre que su autor independiente esté de acuerdo.</li>
+            <li>Se reciben quejas. Si alguien publica una obra como propia sin ser su creador, la obra será eliminada de la página.</li>
+            <li>Revisen para qué sirven las categorías y el filtro de etiquetas, y úsenlos al publicar y al buscar.</li>
+          </ol>
+          <a class="boton" href="#informacion">Leer más</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="biblioteca" class="pantalla amatista" aria-label="Archivos" hidden>
+      <div class="contenedor">
+        <form class="buscador" role="search">
+          <input id="busqueda" type="search" placeholder="Buscar" aria-label="Buscar por título">
+          <button type="submit" aria-label="Buscar">⌕</button>
+        </form>
+        <div class="acciones">
+          <details class="filtro">
+            <summary aria-label="Filtrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20l-7 9v9H9v-9z"/></svg></summary>
+            <form class="filtro-menu">
+              <label>Formato <select id="filtro-formato"><option value="">Todos</option></select></label>
+              <label>Forma <select id="filtro-forma"><option value="">Todas</option></select></label>
+              <label>Categoría <select id="filtro-categoria"><option value="">Todas</option></select></label>
+              <label>Etiqueta <select id="filtro-etiqueta"><option value="">Todas</option></select></label>
+              <button type="reset" class="boton">Restablecer</button>
+            </form>
+          </details>
+          <a class="boton boton-subir" href="#subir">⤒ Subir archivo</a>
+        </div>
+        <ul id="lista" class="lista"></ul>
+        <p id="estado-lista" class="vacio" role="status"></p>
+      </div>
+    </section>
+
+    <section id="detalle" class="pantalla amatista" aria-label="Detalle del archivo" hidden>
+      <article class="hoja detalle">
+        <h1 id="detalle-titulo"></h1>
+        <p id="detalle-autor"></p>
+        <div id="detalle-vista" class="vista"></div>
+        <p id="detalle-descripcion"></p>
+        <button id="descargar" type="button" class="boton" disabled>Descargar</button>
+        <p id="detalle-mensaje" class="nota" role="status"></p>
+        <a id="detalle-queja" class="enlace">Presentar una queja sobre esta obra</a>
+      </article>
+    </section>
+
+    <section id="informacion" class="pantalla dolphin" aria-label="Información" hidden>
+      <div class="informacion">
+        <article class="panel panel-avisos"><h2>Eventos y avisos</h2>
+          <ul id="avisos" class="filas"></ul>
+          <p id="avisos-estado" role="status"></p>
+        </article>
+        <div class="temas">
+          <details><summary>Categorías de edad</summary>
+            <ul>
+              <li><strong>Todo público:</strong> historias y obras aptas para cualquier edad.</li>
+              <li><strong>Mayor de 13:</strong> romance, besos, conflictos emocionales y violencia leve.</li>
+              <li><strong>Mayor de 16:</strong> menciones de drogas o alcohol, lenguaje fuerte, violencia moderada e insinuaciones sexuales.</li>
+              <li><strong>Mayor de 18:</strong> temas adultos que la sociedad reserva para personas mayores de edad.</li>
+              <li><strong>Maduro:</strong> contenido erótico entre personajes adultos.</li>
+              <li><strong>Explícito:</strong> violencia gráfica y temas sensibles, como la homofobia u otras formas de discriminación.</li>
+              <li><strong>Alerta (temas fuertes):</strong> temas tabú y muy delicados. Avisa en la descripción de qué se trata.</li>
+            </ul>
+            <p>En ninguna categoría se acepta contenido sexual que involucre a menores de edad, real o ficticio, incluidos textos y dibujos.</p>
+          </details>
+          <details><summary>Tipos de formatos y para qué sirven</summary>
+            <ul>
+              <li><strong>DOCX:</strong> documento de texto que se puede abrir y editar, por ejemplo en Word.</li>
+              <li><strong>PDF:</strong> documento pensado para leer; se ve igual en todos los dispositivos.</li>
+              <li><strong>EPUB:</strong> libro electrónico; el texto se adapta al tamaño de la pantalla.</li>
+              <li><strong>PNG:</strong> imágenes, como el fanart.</li>
+              <li><strong>MP3:</strong> audio, como música, audiolibros o lecturas.</li>
+              <li><strong>MP4:</strong> video.</li>
+            </ul>
+          </details>
+          <details><summary>Derechos de autor</summary>
+            <ul>
+              <li>Cada autor tiene libertad para subir sus obras.</li>
+              <li>Toda obra debe indicar quién la hizo. Subirla sin decir de quién es, o atribuírsela, rompe las reglas.</li>
+              <li>Un autor puede presentar una queja para bajar su obra cuando se rompen las reglas de la plataforma, por ejemplo si otra persona la subió sin su permiso o sin nombrarlo.</li>
+              <li>Archive klik es un repositorio para conservar obras: no se retiran solo porque el autor cambie de opinión. Esto no limita los derechos que la ley reconozca al autor.</li>
+            </ul>
+          </details>
+          <details><summary>Cómo usar los filtros</summary>
+            <ol>
+              <li>Entra en <strong>Archivos</strong>.</li>
+              <li>Para buscar, escribe en la barra un título, un autor o una etiqueta.</li>
+              <li>Pulsa el ícono del embudo para abrir los filtros.</li>
+              <li><strong>Formato:</strong> el tipo de archivo (DOCX, PDF, EPUB, PNG, MP3 o MP4).</li>
+              <li><strong>Forma:</strong> el tipo de obra (Video, Fanart, Fanfic, Libro o Audio).</li>
+              <li><strong>Categoría:</strong> la edad o intensidad del contenido.</li>
+              <li><strong>Etiqueta:</strong> los temas que ya han usado otras personas.</li>
+              <li>Puedes combinar varios filtros con la búsqueda.</li>
+              <li>Pulsa <strong>Restablecer</strong> para quitar los filtros.</li>
+            </ol>
+          </details>
+          <details><summary>Cómo categorizar tu archivo</summary>
+            <ol>
+              <li>Lee primero las categorías de edad, los formatos y cómo funcionan los filtros.</li>
+              <li>Escribe el autor original tal como firma la obra.</li>
+              <li>Pon el título y una descripción breve, sin revelar el final, con advertencias si hay temas delicados.</li>
+              <li>Revisa el formato; se completa solo al elegir el archivo.</li>
+              <li>Elige la forma según el tipo de obra.</li>
+              <li>Elige la categoría según la parte más fuerte del contenido. Si dudas entre dos, usa la más alta.</li>
+              <li>Agrega hasta 10 etiquetas: fandom, personajes, pareja, género y advertencias. Usa las sugeridas si ya existen.</li>
+              <li>Sube el archivo y espera la revisión. Si se rechaza, verás el motivo en Mi cuenta.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="subir" class="pantalla oscura" aria-label="Subir archivo" hidden>
+      <form id="formulario" class="hoja formulario" novalidate>
+        <label class="zona">Seleccionar archivo
+          <input id="archivo" type="file" accept=".docx,.pdf,.epub,.png,.mp3,.mp4" required>
+          <small>Máximo 50 MB</small>
+        </label>
+        <div class="columna">
+          <label>Autor original <input name="autor" maxlength="80" required></label>
+          <label>Título <input name="titulo" placeholder="ej: Spider-man 3" maxlength="120" required></label>
+          <label>Descripción breve <textarea name="descripcion" rows="6" maxlength="500" required></textarea></label>
+          <label>Portada (opcional, para video o audio) <input id="portada" type="file" accept=".png,.jpg,.jpeg"></label>
+          <ul id="etiquetas" class="etiquetas" aria-label="Etiquetas añadidas"></ul>
+        </div>
+        <div class="columna">
+          <label>Formato <select id="formato" required><option value="">Elegir</option></select></label>
+          <label>Forma <select id="forma" required><option value="">Elegir</option><option>Video</option><option>Fanart</option><option>Fanfic</option><option>Libro</option><option>Audio</option></select></label>
+          <label>Categoría <select id="categoria" required><option value="">Elegir</option></select></label>
+          <label>Añadir etiquetas <input id="etiqueta" maxlength="24" list="etiquetas-existentes"></label>
+          <datalist id="etiquetas-existentes"></datalist</label>
+          <button type="button" id="agregar" class="boton">Añadir</button>
+        </div>
+        <p class="regla">En ninguna categoría se acepta contenido sexual que involucre a menores de edad, real o ficticio, incluidos textos y dibujos.</p>
+        <p id="mensaje" class="mensaje" role="status"></p>
+        <button class="boton enviar">Subir</button>
+      </form>
+    </section>
+
+    <section id="quejas" class="pantalla dolphin" aria-label="Quejas" hidden>
+      <form id="form-queja" class="hoja cuenta acceso" novalidate>
+        <h1>Quejas</h1>
+        <label>Obra <select id="queja-obra"><option value="">Elegir</option></select></label>
+        <label>Motivo
+          <select id="queja-motivo">
+            <option value="">Elegir</option>
+            <option>No es el autor original</option>
+            <option>El autor no dio permiso</option>
+            <option>Categoría incorrecta</option>
+            <option>Contenido prohibido</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Explica lo ocurrido <textarea id="queja-detalle" rows="5" maxlength="1000"></textarea></label>
+        <button class="boton">Enviar queja</button>
+        <p id="queja-mensaje" class="mensaje" role="status"></p>
+      </form>
+    </section>
+
+    <section id="cuenta" class="pantalla oscura" aria-label="Cuenta" hidden>
+      <div class="hoja cuenta">
+        <form id="acceso" class="acceso" novalidate>
+          <h1>Tu cuenta</h1>
+          <label>Correo <input id="correo" type="email" autocomplete="email" required></label>
+          <label>Contraseña <input id="clave" type="password" autocomplete="current-password"></label>
+          <label>Nombre de usuario (solo para crear cuenta) <input id="nombre" maxlength="40" autocomplete="nickname"></label>
+          <button class="boton">Ingresar</button>
+          <button type="button" id="registrar" class="boton">Crear cuenta</button>
+          <a class="enlace" href="#recuperar">Olvidé mi contraseña</a>
+        </form>
+        <div id="perfil" hidden>
+          <h1>Mis archivos</h1>
+          <p id="perfil-correo"></p>
+          <ul id="mis-archivos" class="filas"></ul>
+          <p id="sin-archivos">Todavía no has subido archivos.</p>
+          <button type="button" id="salir" class="boton">Cerrar sesión</button>
+        </div>
+        <p id="cuenta-mensaje" class="mensaje" role="status"></p>
+      </div>
+    </section>
+
+    <section id="recuperar" class="pantalla oscura" aria-label="Recuperar contraseña" hidden>
+      <form id="form-recuperar" class="hoja cuenta acceso" novalidate>
+        <h1>Recuperar contraseña</h1>
+        <p>Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.</p>
+        <label>Correo <input id="correo-recuperar" type="email" autocomplete="email" required></label>
+        <button class="boton">Enviar enlace</button>
+        <a class="enlace" href="#cuenta">Volver a ingresar</a>
+        <p id="recuperar-mensaje" class="mensaje" role="status"></p>
+      </form>
+    </section>
+
+    <section id="nueva-clave" class="pantalla oscura" aria-label="Nueva contraseña" hidden>
+      <form id="form-clave" class="hoja cuenta acceso" novalidate>
+        <h1>Nueva contraseña</h1>
+        <label>Contraseña <input id="clave-nueva" type="password" autocomplete="new-password"></label>
+        <button class="boton">Guardar</button>
+        <p id="clave-mensaje" class="mensaje" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/subir.js"></script>
+  <script src="js/avisos.js"></script>
+  <script src="js/quejas.js"></script>
+  <script src="js/cuenta.js"></script>
+</body>
+</html>
