@@ -1,9 +1,8 @@
 {
-  "redirects": [
+  "rewrites": [
     {
       "source": "/",
-      "destination": "/Administracion/index.html",
-      "permanent": true
+      "destination": "/Administracion/index.html"
     }
   ]
 }
